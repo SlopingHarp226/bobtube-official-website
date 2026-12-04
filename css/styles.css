@@ -332,8 +332,12 @@ img.circle-avatar {
     cursor: pointer;
 }
 
-.flip-card:hover .flip-card-inner {
+.flip-card.flipped .flip-card-inner {
     transform: rotateY(180deg);
+}
+
+.flip-card {
+    cursor: pointer;
 }
 
 .flip-card-front, .flip-card-back {
@@ -544,4 +548,333 @@ footer {
     aside.channel-meta {
         margin-top: 20px;
     }
+}
+
+/* Header Controls (Theme & Audio) */
+.header-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 0.75rem 0;
+}
+
+.control-btn, .like-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid #444;
+    border-radius: 6px;
+    background-color: #f4f4f4;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.control-btn:hover, .like-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Light Mode Theme Overrides */
+body.light-mode {
+    background-color: #f3f0fa;
+    color: #262235;
+}
+
+body.light-mode header,
+body.light-mode nav,
+body.light-mode footer,
+body.light-mode aside.channel-meta,
+body.light-mode .flip-card-front,
+body.light-mode .flip-card-back,
+body.light-mode .skill-sub-group,
+body.light-mode .clip-card,
+body.light-mode .upload-section,
+body.light-mode .channel-link-card,
+body.light-mode .modal-box {
+    background-color: #ebe6f7;
+    color: #262235;
+    border-color: #b794f4;
+}
+
+body.light-mode .tab-desk h1 {
+    color: #4c2889;
+}
+
+body.light-mode nav ul li a,
+body.light-mode aside.channel-meta h3,
+body.light-mode .stats-table td:last-child,
+body.light-mode .group-label {
+    color: #553c9a;
+}
+
+body.light-mode section.content-main h2,
+body.light-mode .section-block strong {
+    color: #b83280;
+}
+
+body.light-mode .skills-inline-row,
+body.light-mode .sub-bob-card a {
+    color: #36304a;
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background-color: #faf8ff;
+    color: #262235;
+    border: 1px solid #9f7aea;
+}
+
+/* Account Modal & Owner Settings Panel */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 18, 22, 0.8);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal-box {
+    background-color: #1a1a24;
+    color: #e2e8f0;
+    border: 2px solid #805ad5;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1rem;
+}
+
+.profile-summary {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.owner-panel {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed #805ad5;
+}
+
+.owner-panel h4 {
+    color: #f687b3;
+    margin-bottom: 0.75rem;
+}
+
+.inline-row {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.4rem 0 1rem 0;
+}
+
+.managed-user-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #805ad5;
+    border-radius: 6px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: bold;
+    background-color: #805ad5;
+    color: #ffffff;
+}
+
+/* Gallery Search & Leaderboard Table */
+.gallery-tools {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 1rem;
+}
+
+.search-box {
+    margin-bottom: 1.5rem;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.65rem;
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #888;
+}
+
+.leaderboard-box {
+    background-color: #1a1a24;
+    border: 2px solid #805ad5;
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.leaderboard-box h3 {
+    color: #f687b3;
+    text-align: center;
+    font-size: 1.4em;
+    margin-bottom: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#likes-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+#likes-table th {
+    background-color: #2d1b4e;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+#likes-table th:first-child { border-radius: 6px 0 0 6px; }
+#likes-table th:last-child  { border-radius: 0 6px 6px 0; text-align: right; }
+
+#likes-table tbody tr {
+    background-color: #242430;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+#likes-table tbody tr:hover {
+    transform: scale(1.01);
+    background-color: #2e2e3d;
+}
+
+#likes-table td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid #3f3f51;
+    border-bottom: 1px solid #3f3f51;
+}
+
+#likes-table td:first-child {
+    border-left: 4px solid #805ad5;
+    border-radius: 6px 0 0 6px;
+    font-weight: bold;
+    width: 90px;
+}
+
+#likes-table td:last-child {
+    border-right: 1px solid #3f3f51;
+    border-radius: 0 6px 6px 0;
+    text-align: right;
+}
+
+#likes-table tbody tr.rank-1 td:first-child { border-left-color: #fbbf24; color: #fbbf24; }
+#likes-table tbody tr.rank-1 { background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), #242430 65%); }
+
+#likes-table tbody tr.rank-2 td:first-child { border-left-color: #cbd5e1; color: #cbd5e1; }
+#likes-table tbody tr.rank-3 td:first-child { border-left-color: #d97706; color: #f59e0b; }
+
+.likes-pill {
+    display: inline-block;
+    background-color: #805ad5;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9em;
+}
+
+body.light-mode .leaderboard-box {
+    background-color: #ebe6f7;
+    border-color: #b794f4;
+}
+
+body.light-mode .leaderboard-box h3 {
+    color: #b83280;
+}
+
+body.light-mode #likes-table th {
+    background-color: #6b46c1;
+}
+
+body.light-mode #likes-table tbody tr {
+    background-color: #faf8ff;
+}
+
+body.light-mode #likes-table tbody tr.rank-1 {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), #faf8ff 65%);
+}
+
+/* Videos Upload Form & Clips Grid */
+.upload-section {
+    max-width: 650px;
+    margin: 1.5rem auto;
+    padding: 1.25rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.upload-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.upload-section input,
+.upload-section select {
+    padding: 0.6rem;
+    border-radius: 5px;
+    border: 1px solid #888;
+}
+
+.clips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.clip-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 6px;
+    margin-top: 0.5rem;
 }

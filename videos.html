@@ -1,56 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Bobtube Official | Videos</title>
-        <link rel="icon" type="image/png" href="images/logo.png">
-        <link rel="preconnect" href="https://googleapis.com">
-        <link rel="preconnect" href="https://gstatic.com" crossorigin>
-        <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
-    
-    <body>
-        <header>
-            <div class="banner-hero"></div>
-            <div class="tab-desk">
-                <a href="index.html"><h1>BOBTUBE</h1></a>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobtube Official | Videos</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="banner-hero"></div>
+        <div class="tab-desk">
+            <a href="index.html"><h1>BOBTUBE</h1></a>
+        </div>
+
+        <div class="header-controls">
+            <button type="button" id="theme-toggle" class="control-btn">☀️ Light Mode</button>
+            <button type="button" id="sfx-toggle" class="control-btn">🔊 SFX: On</button>
+            <button type="button" id="account-btn" class="control-btn">👤 Account</button>
+        </div>
+    </header>
+
+    <main>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="series.html">Series</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section class="content-main">
+            <h2>Videos</h2>
+            <p>To view our full collection of organized video playlists, vlogs, and gaming sessions, click the button below:</p>
+            
+            <div class="channel-link-card">
+                <a href="https://www.youtube.com/@bobtubeofficial/featured" target="_blank" class="visit-btn">
+                    <span>&#127916; Visit @bobtubeofficial on YouTube</span>
+                </a>
             </div>
-        </header>
+            
+            <p>Clicking the deployment link will open our channel feed directly in a new tab.</p>
 
-        <main>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="videos.html">Videos</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="series.html">Series</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
+            <section class="upload-section">
+                <h3>Post a Video Clip</h3>
+                <form id="clip-upload-form">
 
-            <section class="content-main">
-                <h2>Videos</h2>
-                <p>To view our full collection of organized video playlists, vlogs, and gaming sessions, click the button below:</p>
-                
-                <div class="channel-link-card">
-                    <a href="https://www.youtube.com/@bobtubeofficial/featured" target="_blank" class="visit-btn">
-                        <span>&#127916; Visit @bobtubeofficial on YouTube</span>
-                    </a>
-                </div>
-                
-                <p>Clicking the deployment link will open our channel feed directly in a new tab.</p>
+                    <label for="poster-name">Display Name:</label>
+                    <input type="text" id="poster-name" placeholder="Enter your name or handle" required>
+
+                    <label for="clip-title">Clip Title:</label>
+                    <input type="text" id="clip-title" placeholder="e.g., Jujutsu N Dragon Boss Fight" required>
+
+                    <label for="clip-file">Choose Video File from Computer:</label>
+                    <input type="file" id="clip-file" accept="video/*">
+
+                    <label for="clip-url">Or Paste a YouTube URL:</label>
+                    <input type="text" id="clip-url" placeholder="https://youtube.com...">
+
+                    <button type="submit" class="control-btn">Post Clip</button>
+                </form>
             </section>
 
-            <aside class="channel-meta">
-                <h3>Playlists</h3>
-                <p>Videos are split cleanly by game videos, D&D campaigns, and group vlogs.</p>
-            </aside>
-        </main>
+            <section class="clips-feed">
+                <h3>Posted Clips</h3>
+                <div id="clips-grid" class="clips-grid"></div>
+            </section>
+        </section>
 
-        <footer>
-            <p>&copy; 2026 Bobtube Hub. Developed by Tam.</p>
-        </footer>
-    </body>
+        <aside class="channel-meta">
+            <h3>Playlists</h3>
+            <p>Videos are split cleanly by game videos, D&D campaigns, and group vlogs.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bobtube Hub. Developed by Tam.</p>
+    </footer>
+
+    <div id="account-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button type="button" id="close-account-modal" class="close-modal-btn">✖</button>
+
+            <div id="account-auth-view">
+                <h3>Create / Sign In to BobTube Account</h3>
+                <form id="account-form">
+                    <label for="acc-username">Username (Required):</label>
+                    <input type="text" id="acc-username" placeholder="Enter your username" required>
+
+                    <label for="acc-email">Email (Optional):</label>
+                    <input type="email" id="acc-email" placeholder="name@example.com">
+
+                    <label for="acc-photo-file">Account Photo (Upload or Image Path):</label>
+                    <input type="file" id="acc-photo-file" accept="image/*">
+                    <input type="text" id="acc-photo-url" placeholder="Or paste image path e.g. images/logo.jpg">
+
+                    <button type="submit" class="submit-btn">Save & Sign In</button>
+                </form>
+            </div>
+
+            <div id="account-profile-view" style="display: none;">
+                <h3>Your BobTube Account</h3>
+                <div class="profile-summary">
+                    <img id="profile-avatar-preview" src="images/logo.jpg" alt="Profile Photo" class="circle-avatar">
+                    <p><strong>Username:</strong> <span id="profile-display-name"></span></p>
+                    <p><strong>Email:</strong> <span id="profile-display-email"></span></p>
+                    <p><strong>Role:</strong> <span id="profile-display-role" class="role-badge"></span></p>
+                </div>
+                <button type="button" id="logout-btn" class="control-btn">Log Out</button>
+
+                <div id="owner-admin-panel" class="owner-panel" style="display: none;">
+                    <h4>👑 Owner Settings: Roles & Admin Access</h4>
+
+                    <form id="create-role-form" class="mini-form">
+                        <label for="new-role-name">Create Custom Role:</label>
+                        <div class="inline-row">
+                            <input type="text" id="new-role-name" placeholder="e.g., Moderator, VIP, Editor" required>
+                            <button type="submit" class="submit-btn">Add Role</button>
+                        </div>
+                    </form>
+
+                    <div id="accounts-management-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/script.js"></script>
+</body>
 </html>
