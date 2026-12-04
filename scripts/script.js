@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let sfxEnabled = localStorage.getItem("bobtubeSfx") !== "off";
     const sfxToggleBtn = document.getElementById("sfx-toggle");
+    const tabSound = document.getElementById("tab-sound");
     const flipSound = document.getElementById("flip-sound");
     const likeSound = document.getElementById("like-sound");
 
@@ -34,6 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // --- 2. LIGHT / DARK MODE TOGGLE ---
     const themeToggleBtn = document.getElementById("theme-toggle");
     if (localStorage.getItem("bobtubeTheme") === "light") {
         document.body.classList.add("light-mode");
@@ -49,6 +51,203 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.setItem("bobtubeTheme", isLight ? "light" : "dark");
             themeToggleBtn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
             playSound(tabSound);
+        });
+    }
+
+    const calendarGrid = document.getElementById("calendar-days-grid");
+    const monthYearHeader = document.getElementById("calendar-month-year");
+    const prevMonthBtn = document.getElementById("prev-month-btn");
+    const nextMonthBtn = document.getElementById("next-month-btn");
+    const addEventForm = document.getElementById("add-event-form");
+    const upcomingEventsList = document.getElementById("upcoming-events-list");
+    const selectedDayBox = document.getElementById("selected-day-details");
+
+    let scheduleEvents = JSON.parse(localStorage.getItem("bobtubeScheduleEvents")) || [
+        {
+            id: "evt-1",
+            date: "2026-12-06",
+            title: "BobTube Website Launch & Showcase",
+            category: "Community Event"
+        },
+        {
+            id: "evt-2",
+            date: "2026-12-12",
+            title: "Jujutsu N Dragons Campaign Session",
+            category: "D&D Session"
+        }
+    ];
+
+    const today = new Date();
+    let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selectedIsoDate =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    function saveScheduleEvents() {
+        localStorage.setItem("bobtubeScheduleEvents", JSON.stringify(scheduleEvents));
+    }
+
+    function showDayDetails(isoDate) {
+        if (!selectedDayBox) return;
+        selectedIsoDate = isoDate;
+        const matchingEvents = scheduleEvents.filter(function (ev) {
+            return ev.date === isoDate;
+        });
+
+        if (matchingEvents.length === 0) {
+            selectedDayBox.innerHTML =
+                "<h4>📅 " + isoDate + "</h4>" +
+                "<p>No plans scheduled for this date yet.</p>";
+        } else {
+            const listHtml = matchingEvents.map(function (ev) {
+                return '<p style="margin: 0.35rem 0;"><span class="role-badge">' + ev.category + "</span> <strong>" + ev.title + "</strong></p>";
+            }).join("");
+            selectedDayBox.innerHTML = "<h4>📅 Plans for " + isoDate + "</h4>" + listHtml;
+        }
+    }
+
+    function renderScheduleCalendar() {
+        if (!calendarGrid || !monthYearHeader) return;
+
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        monthYearHeader.textContent = monthNames[month] + " " + year;
+        calendarGrid.innerHTML = "";
+
+        const firstDayIndex = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDayIndex; i++) {
+            const emptyCell = document.createElement("div");
+            emptyCell.className = "calendar-day empty-day";
+            calendarGrid.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cell = document.createElement("div");
+            cell.className = "calendar-day";
+
+            const monthStr = String(month + 1).padStart(2, "0");
+            const dayStr = String(day).padStart(2, "0");
+            const isoDate = year + "-" + monthStr + "-" + dayStr;
+
+            if (isoDate === selectedIsoDate) {
+                cell.classList.add("selected-day");
+            }
+
+            const dayEvents = scheduleEvents.filter(function (ev) {
+                return ev.date === isoDate;
+            });
+
+            let badgeHtml = "";
+            if (dayEvents.length > 0) {
+                cell.classList.add("has-event");
+                const label = dayEvents.length === 1 ? "1 Plan" : dayEvents.length + " Plans";
+                badgeHtml = '<div class="day-event-dot">★ ' + label + "</div>";
+            }
+
+            cell.innerHTML = '<span class="day-number">' + day + "</span>" + badgeHtml;
+
+            cell.addEventListener("click", function () {
+                playSound(tabSound);
+                selectedIsoDate = isoDate;
+                renderScheduleCalendar();
+            });
+
+            calendarGrid.appendChild(cell);
+        }
+
+        showDayDetails(selectedIsoDate);
+
+        if (upcomingEventsList) {
+            const user = getCurrentUser();
+            const canEdit = user && (user.isAdmin || user.role === "Owner" || user.role === "Admin");
+
+            const sortedEvents = scheduleEvents.slice().sort(function (a, b) {
+                return a.date.localeCompare(b.date);
+            });
+
+            upcomingEventsList.innerHTML = "";
+            if (sortedEvents.length === 0) {
+                upcomingEventsList.innerHTML = "<p>No upcoming plans posted yet.</p>";
+            } else {
+                sortedEvents.forEach(function (ev) {
+                    const card = document.createElement("div");
+                    card.className = "event-list-card";
+
+                    const infoDiv = document.createElement("div");
+                    infoDiv.innerHTML =
+                        '<span class="role-badge">' + ev.category + "</span> " +
+                        "<strong>" + ev.date + "</strong> — " + ev.title;
+                    card.appendChild(infoDiv);
+
+                    if (canEdit) {
+                        const delBtn = document.createElement("button");
+                        delBtn.type = "button";
+                        delBtn.className = "control-btn";
+                        delBtn.textContent = "🗑️ Remove";
+                        delBtn.addEventListener("click", function () {
+                            scheduleEvents = scheduleEvents.filter(function (item) {
+                                return String(item.id) !== String(ev.id);
+                            });
+                            saveScheduleEvents();
+                            playSound(tabSound);
+                            renderScheduleCalendar();
+                        });
+                        card.appendChild(delBtn);
+                    }
+
+                    upcomingEventsList.appendChild(card);
+                });
+            }
+        }
+    }
+
+    if (prevMonthBtn) {
+        prevMonthBtn.addEventListener("click", function () {
+            viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+            playSound(tabSound);
+            renderScheduleCalendar();
+        });
+    }
+
+    if (nextMonthBtn) {
+        nextMonthBtn.addEventListener("click", function () {
+            viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+            playSound(tabSound);
+            renderScheduleCalendar();
+        });
+    }
+
+    if (addEventForm) {
+        addEventForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const dateVal = document.getElementById("event-date").value;
+            const titleVal = document.getElementById("event-title").value.trim();
+            const categoryVal = document.getElementById("event-category").value;
+
+            if (dateVal && titleVal) {
+                scheduleEvents.push({
+                    id: "evt-" + Date.now(),
+                    date: dateVal,
+                    title: titleVal,
+                    category: categoryVal
+                });
+                saveScheduleEvents();
+                playSound(tabSound);
+                addEventForm.reset();
+
+                const parts = dateVal.split("-");
+                viewDate = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+                selectedIsoDate = dateVal;
+                renderScheduleCalendar();
+            }
         });
     }
 
@@ -72,6 +271,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const accountBtn = document.getElementById("account-btn");
         const posterNameInput = document.getElementById("poster-name");
         const contactNameInputs = document.querySelectorAll('form input[type="text"]');
+        const adminEventControls = document.getElementById("admin-event-controls");
+
+        if (adminEventControls) {
+            const canManageSchedule = user && (user.isAdmin || user.role === "Owner" || user.role === "Admin");
+            adminEventControls.style.display = canManageSchedule ? "block" : "none";
+        }
 
         if (user) {
             if (accountBtn) {
@@ -88,7 +293,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     inp.id !== "clip-url" &&
                     inp.id !== "acc-username" &&
                     inp.id !== "acc-photo-url" &&
-                    inp.id !== "new-role-name"
+                    inp.id !== "new-role-name" &&
+                    inp.id !== "event-title"
                 ) {
                     inp.value = user.username;
                     inp.readOnly = true;
@@ -101,11 +307,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 posterNameInput.readOnly = false;
             }
             contactNameInputs.forEach(function (inp) {
-                if (inp.id !== "gallery-search") {
+                if (inp.id !== "gallery-search" && inp.id !== "event-title") {
                     inp.readOnly = false;
                 }
             });
         }
+
+        renderScheduleCalendar();
     }
 
     const accountModal = document.getElementById("account-modal");
@@ -196,6 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (target.isAdmin && target.role === "User") target.role = "Admin";
                     if (!target.isAdmin && target.role === "Admin") target.role = "User";
                     saveAccountsData();
+                    applyUserAutoFill();
                     renderAccountModal();
                 }
             });
@@ -320,7 +529,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "Azrael Griffin": 0,
             "Ivan": 0
         };
-
         let likedByUser = JSON.parse(localStorage.getItem("bobtubeUserLiked")) || {};
 
         function renderLeaderboard() {
@@ -337,7 +545,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 return characterLikes[b] - characterLikes[a];
             });
 
-            likesTableBody.innerHTML = "";
             likesTableBody.innerHTML = "";
             sortedCharacters.forEach(function (name, index) {
                 const row = document.createElement("tr");
@@ -358,7 +565,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     '<td class="rank-cell">' + rankDisplay + "</td>" +
                     '<td class="char-cell"><strong>' + name + "</strong></td>" +
                     "<td>Jujutsu N Dragons</td>" +
-                    '<td class="likes-cell"><span class="likes-pill">' + characterLikes[name] + "</span></td>";
+                    '<td class="likes-cell"><span class="likes-pill">❤️ ' + characterLikes[name] + "</span></td>";
                 likesTableBody.appendChild(row);
             });
         }
@@ -371,10 +578,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (likedByUser[charName]) {
                     characterLikes[charName] = Math.max(0, (characterLikes[charName] || 1) - 1);
                     delete likedByUser[charName];
+                    playSound(tabSound);
                 } else {
                     characterLikes[charName] = (characterLikes[charName] || 0) + 1;
                     likedByUser[charName] = true;
-                    playSound(likeSound);
+                    playSound(likeSound || tabSound);
                 }
 
                 localStorage.setItem("bobtubeLikes", JSON.stringify(characterLikes));
@@ -382,6 +590,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 renderLeaderboard();
             });
         });
+
+        const resetLikesBtn = document.getElementById("reset-likes-btn");
+        if (resetLikesBtn) {
+            resetLikesBtn.addEventListener("click", function () {
+                characterLikes = {
+                    "Iris Tang": 0,
+                    "Azrael Griffin": 0,
+                    "Ivan": 0
+                };
+                likedByUser = {};
+                localStorage.setItem("bobtubeLikes", JSON.stringify(characterLikes));
+                localStorage.setItem("bobtubeUserLiked", JSON.stringify(likedByUser));
+                playSound(tabSound);
+                renderLeaderboard();
+            });
+        }
 
         renderLeaderboard();
     }
@@ -415,13 +639,13 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 if (url.includes("watch?v=")) {
                     const videoId = url.split("watch?v=")[1].split("&")[0];
-                    url = "https://youtube.com" + videoId;
+                    url = "https://www.youtube.com/embed/" + videoId;
                 } else if (url.includes("youtu.be/")) {
                     const videoId = url.split("youtu.be/")[1].split("?")[0];
-                    url = "https://youtube.com" + videoId;
+                    url = "https://www.youtube.com/embed/" + videoId;
                 } else if (url.includes("/shorts/")) {
                     const videoId = url.split("/shorts/")[1].split("?")[0];
-                    url = "https://youtube.com" + videoId;
+                    url = "https://www.youtube.com/embed/" + videoId;
                 }
 
                 const isVideoFile =
