@@ -624,6 +624,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const fileInput = document.getElementById("clip-file");
             const selectedFile = fileInput && fileInput.files ? fileInput.files[0] : null;
+            const coverInput = document.getElementById("clip-cover");
+            const coverFile = coverInput && coverInput.files ? coverInput.files[0] : null;
             let url = document.getElementById("clip-url").value.trim();
 
             if (!selectedFile && !url) {
@@ -635,17 +637,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (selectedFile) {
                 const localVideoUrl = URL.createObjectURL(selectedFile);
-                mediaHtml = '<video controls><source src="' + localVideoUrl + '" type="' + (selectedFile.type || "video/mp4") + '">Your browser does not support the video tag.</video>';
+                const posterAttr = coverFile
+                    ? ' poster="' + URL.createObjectURL(coverFile) + '"'
+                    : "";
+                const videoSrc = coverFile ? localVideoUrl : localVideoUrl + "#t=0.1";
+
+                mediaHtml =
+                    '<video controls preload="metadata"' + posterAttr + ">" +
+                    '<source src="' + videoSrc + '" type="' + (selectedFile.type || "video/mp4") + '">' +
+                    "Your browser does not support the video tag." +
+                    "</video>";
             } else {
                 if (url.includes("watch?v=")) {
                     const videoId = url.split("watch?v=")[1].split("&")[0];
-                    url = "https://www.youtube.com/embed/" + videoId;
+                    url = "https://youtube.com" + videoId;
                 } else if (url.includes("youtu.be/")) {
                     const videoId = url.split("youtu.be/")[1].split("?")[0];
-                    url = "https://www.youtube.com/embed/" + videoId;
+                    url = "https://youtube.com" + videoId;
                 } else if (url.includes("/shorts/")) {
                     const videoId = url.split("/shorts/")[1].split("?")[0];
-                    url = "https://www.youtube.com/embed/" + videoId;
+                    url = "https://youtube.com" + videoId;
                 }
 
                 const isVideoFile =
@@ -654,7 +665,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     url.toLowerCase().endsWith(".ogg");
 
                 mediaHtml = isVideoFile
-                    ? '<video controls><source src="' + url + '" type="video/mp4">Your browser does not support the video tag.</video>'
+                    ? '<video controls preload="metadata"><source src="' + url + '" type="video/mp4">Your browser does not support the video tag.</video>'
                     : '<iframe src="' + url + '" title="' + title + '" allowfullscreen></iframe>';
             }
 
