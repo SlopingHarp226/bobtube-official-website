@@ -3,11 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Watch featured BobTube gaming clips, D&D highlights, and community video uploads directly on our official video feed."
     <title>Bobtube Official | Videos</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -19,69 +21,70 @@
         </div>
 
         <div class="header-controls">
-            <button type="button" id="theme-toggle" class="control-btn">☀️ Light Mode</button>
-            <button type="button" id="sfx-toggle" class="control-btn">🔊 SFX: On</button>
-            <button type="button" id="account-btn" class="control-btn">👤 Account</button>
+            <button type="button" id="theme-toggle" class="control-btn btn btn-sm">☀️ Light Mode</button>
+            <button type="button" id="sfx-toggle" class="control-btn btn btn-sm">🔊 SFX: On</button>
+            <button type="button" id="account-btn" class="control-btn btn btn-sm">👤 Account</button>
         </div>
     </header>
 
-    <main>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="lore.html">Lore</a></li>
-                <li><a href="schedule.html">Schedule</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <main class="container-fluid my-4">
+        <div class="row g-4">
+            <nav class="col-md-2">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lore.html">Lore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-        <section class="content-main">
-            <h2>Videos</h2>
-            <p>To view our full collection of organized video playlists, vlogs, and gaming sessions, click the button below:</p>
-            
-            <div class="channel-link-card">
-                <a href="https://www.youtube.com/@bobtubeofficial/featured" target="_blank" class="visit-btn">
-                    <span>&#127916; Visit @bobtubeofficial on YouTube</span>
-                </a>
-            </div>
-            
-            <p>Clicking the deployment link will open our channel feed directly in a new tab.</p>
+            <section class="content-main">
+                <h2>Videos</h2>
+                <p>To view our full collection of organized video playlists, vlogs, and gaming sessions, click the button below:</p>
+                
+                <div class="channel-link-card">
+                    <a href="https://www.youtube.com/@bobtubeofficial/featured" target="_blank" class="visit-btn">
+                        <span>&#127916; Visit @bobtubeofficial on YouTube</span>
+                    </a>
+                </div>
+                
+                <p>Clicking the deployment link will open our channel feed directly in a new tab.</p>
 
-            <section class="upload-section">
-                <h3>Post a Video Clip</h3>
-                <form id="clip-upload-form">
+                <section class="upload-section">
+                    <h3>Post a Video Clip</h3>
+                    <form id="clip-upload-form">
+                        <label for="poster-name" class="form-label">Display Name:</label>
+                        <input type="text" id="poster-name" class="form-control" placeholder="Enter your name or handle" required>
 
-                    <label for="poster-name">Display Name:</label>
-                    <input type="text" id="poster-name" placeholder="Enter your name or handle" required>
+                        <label for="clip-title" class="form-label">Clip Title:</label>
+                        <input type="text" id="clip-title" class="form-control" placeholder="e.g., Jujutsu N Dragon Boss Fight" required>
 
-                    <label for="clip-title">Clip Title:</label>
-                    <input type="text" id="clip-title" placeholder="e.g., Jujutsu N Dragon Boss Fight" required>
+                        <label for="clip-file" class="form-label">Choose Video File from Computer:</label>
+                        <input type="file" id="clip-file" class="form-control" accept="video/*">
 
-                    <label for="clip-file">Choose Video File from Computer:</label>
-                    <input type="file" id="clip-file" accept="video/*">
+                        <label for="clip-cover" class="form-label">Optional Cover Photo (Thumbnail):</label>
+                        <input type="file" id="clip-cover" class="form-control" accept="image/*">
 
-                    <label for="clip-cover">Optional Cover Photo (Thumbnail):</label>
-                    <input type="file" id="clip-cover" accept="image/*">
+                        <label for="clip-url" class="form-label">Or Paste a YouTube URL:</label>
+                        <input type="text" id="clip-url" class="form-control" placeholder="https://youtube.com...">
 
-                    <label for="clip-url">Or Paste a YouTube URL:</label>
-                    <input type="text" id="clip-url" placeholder="https://youtube.com...">
+                        <button type="submit" class="btn submit-btn">Post Clip</button>
+                    </form>
+                </section>
 
-                    <button type="submit" class="control-btn">Post Clip</button>
-                </form>
+                <section class="clips-feed">
+                    <h3>Posted Clips</h3>
+                    <div id="clips-grid" class="clips-grid"></div>
+                </section>
             </section>
 
-            <section class="clips-feed">
-                <h3>Posted Clips</h3>
-                <div id="clips-grid" class="clips-grid"></div>
-            </section>
-        </section>
-
-        <aside class="channel-meta">
-            <h3>Content</h3>
-            <p>Types of content are game videos, D&D campaigns, and group vlogs.</p>
-        </aside>
+            <aside class="channel-meta">
+                <h3>Content</h3>
+                <p>Types of content are game videos, D&D campaigns, and group vlogs.</p>
+            </aside>
+        </div>
     </main>
 
     <footer>
@@ -136,6 +139,8 @@
             </div>
         </div>
     </div>
+
+    <script src="https://jsdelivr.net"></script>
 
     <script src="scripts/script.js"></script>
 </body>

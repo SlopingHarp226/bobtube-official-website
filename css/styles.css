@@ -60,14 +60,10 @@ header {
 /* 3-Column Float Engine */
 main {
     width: 100%;
-    clear: both;
-    overflow: auto;
-    padding: 1% 5% 3% 5%; 
+    padding: 1% 5% 3% 5%;
 }
 
 nav {
-    width: 20%;
-    float: left;
     background-color: #1a1a24;
     padding: 20px;
     border-radius: 8px;
@@ -101,9 +97,7 @@ nav ul li a:hover {
 }
 
 section.content-main {
-    width: 55%;
-    float: left;
-    padding: 0 4%;
+    padding: 0 3%;
 }
 
 section.content-main h2 {
@@ -118,8 +112,6 @@ section.content-main p {
 }
 
 aside.channel-meta {
-    width: 25%;
-    float: left;
     background-color: #1a1a24;
     border: 1px solid #2d2d3d;
     padding: 20px;
@@ -136,6 +128,11 @@ aside.channel-meta h3 {
 aside.channel-meta p a {
     text-decoration: none;
     color: #fff;
+}
+
+#likes-table.table > :not(caption) > * > * {
+    background-color: transparent;
+    color: inherit;
 }
 
 /* Component Elements */

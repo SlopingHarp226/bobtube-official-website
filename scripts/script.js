@@ -591,22 +591,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
 
-        const resetLikesBtn = document.getElementById("reset-likes-btn");
-        if (resetLikesBtn) {
-            resetLikesBtn.addEventListener("click", function () {
-                characterLikes = {
-                    "Iris Tang": 0,
-                    "Azrael Griffin": 0,
-                    "Ivan": 0
-                };
-                likedByUser = {};
-                localStorage.setItem("bobtubeLikes", JSON.stringify(characterLikes));
-                localStorage.setItem("bobtubeUserLiked", JSON.stringify(likedByUser));
-                playSound(tabSound);
-                renderLeaderboard();
-            });
-        }
-
         renderLeaderboard();
     }
 

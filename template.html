@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -19,33 +20,35 @@
         </div>
 
         <div class="header-controls">
-            <button type="button" id="theme-toggle" class="control-btn">☀️ Light Mode</button>
-            <button type="button" id="sfx-toggle" class="control-btn">🔊 SFX: On</button>
-            <button type="button" id="account-btn" class="control-btn">👤 Account</button>
+            <button type="button" id="theme-toggle" class="control-btn btn btn-sm">☀️ Light Mode</button>
+            <button type="button" id="sfx-toggle" class="control-btn btn btn-sm">🔊 SFX: On</button>
+            <button type="button" id="account-btn" class="control-btn btn btn-sm">👤 Account</button>
         </div>
     </header>
 
-    <main>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="lore.html">Lore</a></li>
-                <li><a href="schedule.html">Schedule</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <main class="container-fluid my-4">
+        <div class="row g-4">
+            <nav class="col-md-2">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lore.html">Lore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-        <section class="content-main">
-            <h2>Template Subtitle</h2>
-            <p>Placeholder content area stream rules. Insert core text here.</p>
-        </section>
+            <section class="content-main col-md-7">
+                <h2>Template Subtitle</h2>
+                <p>Placeholder content area stream rules. Insert core text here.</p>
+            </section>
 
-        <aside class="channel-meta">
-            <h3>Meta Panel</h3>
-            <p>Sidebar card contents map layout parameters.</p>
-        </aside>
+            <aside class="channel-meta col-md-3">
+                <h3>Meta Panel</h3>
+                <p>Sidebar card contents map layout parameters.</p>
+            </aside>
+        </div>
     </main>
 
     <footer>
@@ -100,6 +103,8 @@
             </div>
         </div>
     </div>
+
+    <script src="https://jsdelivr.net"></script>
 
     <script src="scripts/script.js"></script>
 </body>

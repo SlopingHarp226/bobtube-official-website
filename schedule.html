@@ -4,7 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="View BobTube's upcoming stream dates, video releases, and community events on our interactive schedule calendar.">
-    <title>BobTube | Schedule &amp; Calendar</title>
+    <title>BobTube Official | Schedule &amp; Calendar</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -15,87 +20,90 @@
         <div class="tab-desk">
             <a href="index.html"><h1>BobTube</h1></a>
         </div>
+
         <div class="header-controls">
-            <button type="button" id="theme-toggle" class="control-btn">☀️ Light Mode</button>
-            <button type="button" id="sfx-toggle" class="control-btn">🔊 SFX: On</button>
-            <button type="button" id="account-btn" class="control-btn">👤 Account</button>
+            <button type="button" id="theme-toggle" class="control-btn btn btn-sm">☀️ Light Mode</button>
+            <button type="button" id="sfx-toggle" class="control-btn btn btn-sm">🔊 SFX: On</button>
+            <button type="button" id="account-btn" class="control-btn btn btn-sm">👤 Account</button>
         </div>
     </header>
 
-    <main>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="lore.html">Lore</a></li>
-                <li><a href="schedule.html">Schedule</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <main class="container-fluid my-4">
+        <div class="row g-4">
+            <nav class="col-md-2">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lore.html">Lore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-        <section class="content-main">
-            <h2>BobTube Upcoming Schedule</h2>
-            <p>Check out our upcoming video drops, and Jujutsu N Dragons sessions.</p>
+            <section class="content-main">
+                <h2>BobTube Upcoming Schedule</h2>
+                <p>Check out our upcoming video drops, and Jujutsu N Dragons sessions.</p>
 
-            <div id="admin-event-controls" class="upload-section" style="display: none;">
-                <h3>👑 Admin &amp; Owner: Add Upcoming Plan</h3>
-                <form id="add-event-form">
-                    <label for="event-date">Event Date:</label>
-                    <input type="date" id="event-date" required>
+                <div id="admin-event-controls" class="upload-section" style="display: none;">
+                    <h3>👑 Admin &amp; Owner: Add Upcoming Plan</h3>
+                    <form id="add-event-form">
+                        <label for="event-date" class="form-label">Event Date:</label>
+                        <input type="date" id="event-date" class="form-control" required>
 
-                    <label for="event-title">Plan / Video Title:</label>
-                    <input type="text" id="event-title" placeholder="e.g., Jujutsu N Dragons Ep. 12 Premiere" required>
+                        <label for="event-title" class="form-label">Plan / Video Title:</label>
+                        <input type="text" id="event-title" class="form-control" placeholder="e.g., Jujutsu N Dragons Ep. 12 Premiere" required>
 
-                    <label for="event-category">Event Type:</label>
-                    <select id="event-category">
-                        <option value="Video Upload">🎬 Video Upload</option>
-                        <option value="D&D Session">🎲 D&amp;D Session</option>
-                        <option value="Community Event">✨ Community Event</option>
-                    </select>
+                        <label for="event-category" class="form-label">Event Type:</label>
+                        <select id="event-category" class="form-select">
+                            <option value="Video Upload">🎬 Video Upload</option>
+                            <option value="D&D Session">🎲 D&amp;D Session</option>
+                            <option value="Community Event">✨ Community Event</option>
+                        </select>
 
-                    <button type="submit" class="submit-btn">Add to Calendar</button>
-                </form>
-            </div>
-
-            <div class="calendar-container">
-                <div class="calendar-header">
-                    <button type="button" id="prev-month-btn" class="control-btn">◀ Prev</button>
-                    <h3 id="calendar-month-year">Month Year</h3>
-                    <button type="button" id="next-month-btn" class="control-btn">Next ▶</button>
+                        <button type="submit" class="btn submit-btn">Add to Calendar</button>
+                    </form>
                 </div>
 
-                <div class="calendar-weekdays">
-                    <div>Sun</div>
-                    <div>Mon</div>
-                    <div>Tue</div>
-                    <div>Wed</div>
-                    <div>Thu</div>
-                    <div>Fri</div>
-                    <div>Sat</div>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button type="button" id="prev-month-btn" class="control-btn">◀ Prev</button>
+                        <h3 id="calendar-month-year">Month Year</h3>
+                        <button type="button" id="next-month-btn" class="control-btn">Next ▶</button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+
+                    <div id="calendar-days-grid" class="calendar-days-grid">
+                    </div>
+
+                    <div id="selected-day-details" class="selected-day-box">
+                        <h4>📅 Select a highlighted date above to view the plan</h4>
+                        <p id="selected-day-content">Click any date on the calendar to inspect scheduled videos, streams, or events.</p>
+                    </div>
                 </div>
 
-                <div id="calendar-days-grid" class="calendar-days-grid">
+                <div class="upcoming-events-box">
+                    <h3>Upcoming Plans List</h3>
+                    <div id="upcoming-events-list">
+                    </div>
                 </div>
+            </section>
 
-                <div id="selected-day-details" class="selected-day-box">
-                    <h4>📅 Select a highlighted date above to view the plan</h4>
-                    <p id="selected-day-content">Click any date on the calendar to inspect scheduled videos, streams, or events.</p>
-                </div>
-            </div>
-
-            <div class="upcoming-events-box">
-                <h3>Upcoming Plans List</h3>
-                <div id="upcoming-events-list">
-                </div>
-            </div>
-        </section>
-
-        <aside class="channel-meta">
-            <img src="images/logo.jpg" alt="BobTube Logo" class="logo-badge">
-            <h3>Release Info</h3>
-            <p>Highlighted purple dates on the calendar mark scheduled plans, and special announcements.</p>
-        </aside>
+            <aside class="channel-meta">
+                <img src="images/logo.jpg" alt="BobTube Logo" class="logo-badge">
+                <h3>Release Info</h3>
+                <p>Highlighted dates on the calendar mark scheduled plans, and special announcements.</p>
+            </aside>
+        </div>
     </main>
 
     <footer>
@@ -147,6 +155,8 @@
             </div>
         </div>
     </div>
+
+    <script src="https://jsdelivr.net"></script>
 
     <script src="scripts/script.js"></script>
 </body>

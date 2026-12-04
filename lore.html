@@ -3,11 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dive into the BobTube campaign lore library featuring">
     <title>Bobtube Official | lore</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Emblema+One&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -20,44 +22,46 @@
         </div>
 
         <div class="header-controls">
-            <button type="button" id="theme-toggle" class="control-btn">☀️ Light Mode</button>
-            <button type="button" id="sfx-toggle" class="control-btn">🔊 SFX: On</button>
-            <button type="button" id="account-btn" class="control-btn">👤 Account</button>
+            <button type="button" id="theme-toggle" class="control-btn btn btn-sm">☀️ Light Mode</button>
+            <button type="button" id="sfx-toggle" class="control-btn btn btn-sm">🔊 SFX: On</button>
+            <button type="button" id="account-btn" class="control-btn btn btn-sm">👤 Account</button>
         </div>
     </header>
 
-    <main>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="videos.html">Videos</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="lore.html">Lore</a></li>
-                <li><a href="schedule.html">Schedule</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <main class="container-fluid my-4">
+        <div class="row g-4">
+            <nav class="col-md-2">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lore.html">Lore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-        <section class="content-main">
-            <h2>Campaign Lore Library</h2>
-            <p>Welcome to the historical database for our main lore. Track the storylines built across our different D&D settings.</p>
-            
-            <div class="lore-block">
-                <h3>Jujutsu N Dragon</h3>
-                <p>(Update)</p>
-            </div>
+            <section class="content-main">
+                <h2>Campaign Lore Library</h2>
+                <p>Welcome to the historical database for our main lore. Track the storylines built across our different D&D settings.</p>
+                
+                <div class="lore-block">
+                    <h3>Jujutsu N Dragon</h3>
+                    <p>(Update)</p>
+                </div>
 
-            <div class="lore-block">
-                <h3>BOB's Bizarre Adventure</h3>
-                <p>(Update)</p>
-            </div>
-        </section>
+                <div class="lore-block">
+                    <h3>BOB's Bizarre Adventure</h3>
+                    <p>(Update)</p>
+                </div>
+            </section>
 
-        <aside class="channel-meta">
-            <h3>Active series lore</h3>
-            <p>Jujutsu N Dragon and BOB's Bizarre Adventure</p>
-            <p>Lore logs expand over time as the party hits new session milestones.</p>
-        </aside>
+            <aside class="channel-meta">
+                <h3>Active series lore</h3>
+                <p>Jujutsu N Dragon and BOB's Bizarre Adventure</p>
+                <p>Lore logs expand over time as the party hits new session milestones.</p>
+            </aside>
+        </div>
     </main>
 
     <footer>
@@ -112,6 +116,8 @@
             </div>
         </div>
     </div>
+
+    <script src="https://jsdelivr.net"></script>
 
     <script src="scripts/script.js"></script>
 </body>
